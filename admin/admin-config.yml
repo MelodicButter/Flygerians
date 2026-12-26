@@ -3,20 +3,19 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # e.g. jess-flygerians/flygerians-website
+  repo: MelodicButter/Flygerians
   branch: main
-  base_url: https://flygerians-cms-auth.YOUR-WORKER-SUBDOMAIN.workers.dev
+  base_url: https://flygerians-cms-oauth.jamesj-edun.workers.dev/callback
   auth_endpoint: auth
 
 # Where media (photos sisters upload) get stored and how they're linked in content
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
 
-# Optional but recommended: shows a live-ish preview and disables the raw editor
+# Optional but recommended: publishes directly to main without draft PRs
 publish_mode: simple
 
 collections:
-
   - name: "site"
     label: "Site Settings"
     files:
@@ -94,7 +93,7 @@ collections:
                   - { label: "Package Name", name: "name", widget: "string" }
                   - { label: "Description", name: "description", widget: "text" }
                   - { label: "Serves / Price Tag", name: "tag", widget: "string" }
-          - { label: "Pricing Note", name: "note", widget: "text" }
+                  - { label: "Pricing Note", name: "note", widget: "text" }
 
   - name: "links"
     label: "Links Page"
