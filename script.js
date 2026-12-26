@@ -9,6 +9,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  const mapFrame = document.getElementById('mapFrame');
+  if (mapFrame) {
+    const loadMap = () => {
+      if (mapFrame.hasAttribute('src')) return;
+      if (!mapFrame.dataset.src) return;
+      mapFrame.src = mapFrame.dataset.src;
+      mapFrame.addEventListener('load', () => mapFrame.classList.add('is-loaded'), { once: true });
+    };
+
+    if ('IntersectionObserver' in window) {
+      const mapObserver = new IntersectionObserver((entries, observer) => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          loadMap();
+          observer.disconnect();
+        }
+      }, { rootMargin: '400px 0px' });
+      mapObserver.observe(mapFrame.parentElement);
+    } else {
+      loadMap();
+    }
+  }
+
   const slider = document.querySelector('[data-slider]');
   if (slider) {
     const slides = Array.from(slider.querySelectorAll('.hero-slide, .catering-slide'));

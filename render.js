@@ -147,7 +147,7 @@ async function hydrateHours() {
     const dirLink = document.getElementById('directionsLink');
     if (dirLink && data.mapsUrl) dirLink.href = data.mapsUrl;
     const mapFrame = document.getElementById('mapFrame');
-    if (mapFrame && data.mapsUrl) mapFrame.src = data.mapsUrl + '&output=embed';
+    if (mapFrame && data.mapsUrl) mapFrame.dataset.src = data.mapsUrl + '&output=embed';
   } catch (e) { console.warn(e); }
 }
 
